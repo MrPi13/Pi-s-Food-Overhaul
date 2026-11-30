@@ -157,6 +157,7 @@ namespace ModNamespace
                 "coffee",
                 "driedfoliage",
                 "foliage",
+                "foliagemeal",
                 "geofruit",
                 "helluce",
                 "internalorgans",
@@ -171,7 +172,8 @@ namespace ModNamespace
                 "ryebulb",
                 "ryeflour",
                 "stonefruitopen",
-                "yellowflesh",
+                "experimentflesh",
+                //modded items start here
                 "geojam",
                 "bananamash",
                 "suspiciousjam",
@@ -190,7 +192,23 @@ namespace ModNamespace
                 "kebab",
                 "beefjerky",
                 "sausage",
-                "bloodsausage"
+                "bloodsausage",
+                "rawsugar",
+                "refinedsugar",
+                //1.0 items start here:
+                "redfoliage",
+                "frigiantfruit",
+                "spicevineleaf",
+                "spicevineleaf",
+                "funguschunk",
+                "bunchunk",
+                "heatfernsponge",
+                "candybar",
+                "hardcandy",
+                "chocolatebar",
+                "cereal",
+                "cookies",
+                "mushtail",
             };
 
             foreach (string key in ingredientKeys)

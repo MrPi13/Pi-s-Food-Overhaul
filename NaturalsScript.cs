@@ -63,7 +63,7 @@ namespace ModNamespace
                     CUCoreUtils.CreateCraftingQuality("foliage", 1f),
                 }
 
-            }, AssetLoader.LoadEmbeddedSprite("Sprites.Rose_Skin.png"));
+            }, AssetLoader.LoadEmbeddedSprite("Sprites.Rose Skin.png"));
         }
     }
 }

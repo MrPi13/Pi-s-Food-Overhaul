@@ -334,6 +334,28 @@ namespace ModNamespace
                 }
             });
             //==================================
+            //------- CARDÁPIO DE MASSAS -------
+            //==================================
+            RecipeRegistry.Register(new Recipe
+            {
+                INT = 7,
+                category = Recipes.RecipeCategory.Food,
+                result = new RecipeResult
+                {
+                    id = "dough",
+                    amount = 1,
+                    isLiquid = false,
+                    resultCondition = 1f
+                },
+                items = new List<RecipeItem>
+                {
+                    new RecipeItem(150f) { quality = new CraftingQuality("water", 150f), isLiquid = true  },
+                    new RecipeItem(0.9f) { specific = true, specificId = "ryeflour" },
+                    new RecipeItem(1f) { quality = new CraftingQuality("hammering", 1f), destroyItem = false },
+                }
+            });
+
+            //==================================
             //------- CARDÁPIO DE CARNES -------
             //==================================
             RecipeRegistry.Register(new Recipe
@@ -415,7 +437,7 @@ namespace ModNamespace
                     new RecipeItem(0.9f) { specific = true, specificId = "string" },
                     new RecipeItem(0.9f) { specific = true, specificId = "internalorgans" },
                     new RecipeItem(0.9f) { quality = new CraftingQuality("meat", 1f), destroyItem = true },
-                    new RecipeItem(0.9f) { quality = new CraftingQuality("blood", 25f), isLiquid = true },
+                    new RecipeItem(25f) { quality = new CraftingQuality("blood", 25f), isLiquid = true },
                     new RecipeItem(1f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
@@ -474,8 +496,8 @@ namespace ModNamespace
                 },
                 items = new List<RecipeItem>
                 {
-                    new RecipeItem(0.9f) { specific = true, specificId = "popskin" },
-                    new RecipeItem(100f) { quality = new CraftingQuality("water", 1f), isLiquid = true },
+                    new RecipeItem(0.9f) { specific = true, specificId = "bulbskin" },
+                    new RecipeItem(100f) { quality = new CraftingQuality("water", 100f), isLiquid = true },
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
             });
@@ -493,7 +515,7 @@ namespace ModNamespace
                 items = new List<RecipeItem>
                 {
                     new RecipeItem(0.9f) { specific = true, specificId = "chocolate" },
-                    new RecipeItem(100f) { quality = new CraftingQuality("water", 1f), isLiquid = true },
+                    new RecipeItem(100f) { quality = new CraftingQuality("water", 100f), isLiquid = true },
                     new RecipeItem(0f) { quality = new CraftingQuality("sugar", 2f), destroyItem = false},
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
@@ -551,7 +573,7 @@ namespace ModNamespace
                 },
                 items = new List<RecipeItem>
                 {
-                    new RecipeItem(0.9f) { specific = true, specificId = "popskin" },
+                    new RecipeItem(0.9f) { specific = true, specificId = "bulbskin" },
                     new RecipeItem(0f) { quality = new CraftingQuality("sugar", 2f), destroyItem = false },
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
@@ -575,7 +597,7 @@ namespace ModNamespace
                     new RecipeItem(50f) { specific = true, specificId = "chocolatesauce", isLiquid = true}
                 }
             });
-            /*RecipeRegistry.Register(new Recipe
+            RecipeRegistry.Register(new Recipe
             {
                 INT = 10,
                 category = Recipes.RecipeCategory.Food,
@@ -589,11 +611,12 @@ namespace ModNamespace
                 items = new List<RecipeItem>
                 {
                     new RecipeItem(0.9f) { specific = true, specificId = "dough" },
-                    new RecipeItem(0.9f) { specific = true, specificId = "chocolate" },
-                    new RecipeItem(300f) { specific = true, specificId = "icecream", isLiquid = true},
-                    new RecipeItem(50f) { specific = true, specificId = "chocolatesauce", isLiquid = true}
+                    new RecipeItem(50f) { specific = true, specificId = "chocolatesauce", isLiquid = true},
+                    new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false},
+                    new RecipeItem(50f) { quality = new CraftingQuality("fat", 1f), destroyItem = false},
+
                 }
-            });*/
+            });
             //===============================
             //----- UTENSÍLIOS MANEIROS -----
             //===============================
@@ -639,6 +662,58 @@ namespace ModNamespace
                     new RecipeItem(1f) { quality = new CraftingQuality("hammering", 1f), destroyItem = false },
                 }
             });
+
+            RecipeRegistry.Register(new Recipe
+			{
+				INT = 12,
+				category = Recipes.RecipeCategory.Utilities,
+				result = new RecipeResult
+				{
+					id = "immersionheater",
+					amount = 1,
+					isLiquid = false,
+					resultCondition = 1f
+				},
+				items = new List<RecipeItem>
+				{
+					new RecipeItem(0.8f)
+					{
+						specific = true,
+						specificId = "scraptube"
+					},
+					new RecipeItem(0.8f)
+					{
+						specific = true,
+						specificId = "plasticchunk"
+					},
+					new RecipeItem(0.8f)
+					{
+						specific = true,
+						specificId = "bundleofwires"
+					},
+					new RecipeItem(0.8f)
+					{
+						specific = true,
+						specificId = "smallbattery"
+					},
+					new RecipeItem(10f)
+					{
+						specific = true,
+						specificId = "biochem",
+						isLiquid = true
+					},
+					new RecipeItem(0f)
+					{
+						quality = new CraftingQuality("cutting", 5f),
+						destroyItem = false
+					},
+					new RecipeItem(0f)
+					{
+						quality = new CraftingQuality("hammering", 1f),
+						destroyItem = false
+					}
+				}
+			});
         }
     }
 }

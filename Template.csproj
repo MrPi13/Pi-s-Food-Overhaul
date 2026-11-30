@@ -1,85 +1,205 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <AssemblyName>PisFoodOverhaul</AssemblyName>
-    <RootNamespace>PisFood</RootNamespace>
-    <LangVersion>9.0</LangVersion>
-    <Version>07.07.26</Version>
-    <Platforms>AnyCPU</Platforms>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <BaseGamePath>C:\Program Files (x86)\Steam\steamapps\common\Casualties Unknown Demo</BaseGamePath>
-    <GameManagedDir>$(BaseGamePath)\CasualtiesUnknown_Data\Managed</GameManagedDir>
-    <BepInExCoreDir>$(BaseGamePath)\BepInEx\core</BepInExCoreDir>
-    <BepInExPluginsDir>$(BaseGamePath)\BepInEx\plugins</BepInExPluginsDir>
+    <Product>Pi's Food Overhaul</Product>
+    <Version>28.11.26</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <Platforms>AnyCPU;x64;x86</Platforms>
+
+    <RestoreAdditionalProjectSources>
+      https://api.nuget.org/v3/index.json;
+      https://nuget.bepinex.dev/v3/index.json;
+      https://nuget.samboy.dev/v3/index.json
+    </RestoreAdditionalProjectSources>
   </PropertyGroup>
 
-  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-  </PropertyGroup>
+  <Import Project="./vars.targets" />
 
-  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-  </PropertyGroup>
-
+  <!-- NuGet dependencies -->
   <ItemGroup>
-    <None Remove="Sprites\*.png" />
+    <PackageReference Include="BepInEx.Analyzers"
+                      Version="1.*"
+                      PrivateAssets="all" />
+
+    <PackageReference Include="BepInEx.Core"
+                      Version="5.*" />
+
+    <PackageReference Include="BepInEx.PluginInfoProps"
+                      Version="2.*" />
+
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild"
+                      Version="0.4.2"
+                      PrivateAssets="all" />
+
+    <PackageReference Include="Newtonsoft.Json"
+                      Version="13.0.4"
+                      IncludeAssets="compile" />
+
+    <PackageReference Include="Lib.Harmony"
+                      Version="2.4.2" />
   </ItemGroup>
 
+  <!-- Game assemblies -->
   <ItemGroup>
+
+    <Reference Include="Assembly-CSharp" Publicize="true">
+      <HintPath>$(GameAssembliesDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="CUCoreLib">
+      <HintPath>$(CUCoreLibDllPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity base assemblies -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameAssembliesDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameAssembliesDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(GameAssembliesDir)\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(GameAssembliesDir)\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameAssembliesDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameAssembliesDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameAssembliesDir)\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity Timeline -->
+    <Reference Include="Unity.Timeline">
+      <HintPath>$(GameAssembliesDir)\Unity.Timeline.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Universal Render Pipeline -->
+    <Reference Include="Unity.RenderPipelines.Core.Runtime">
+      <HintPath>$(GameAssembliesDir)\Unity.RenderPipelines.Core.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime">
+      <HintPath>$(GameAssembliesDir)\Unity.RenderPipelines.Universal.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- .NET Framework reference assemblies -->
+  <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies"
+                      Version="1.0.2"
+                      PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Embedded sprites -->
+  <ItemGroup>
+    <None Remove="Sprites\*.png" />
     <EmbeddedResource Include="Sprites\*.png" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
-  </ItemGroup>
+  <!-- Embedded media -->
+  <PropertyGroup>
+    <EmbeddableMediaGlobs>
+      images\**\*.png;
+      images\**\*.jpg;
+      images\**\*.jpeg;
+      images\**\*.ase;
+      images\**\*.aseprite;
+      assets\**\*.png;
+      assets\**\*.jpg;
+      assets\**\*.jpeg;
+      assets\**\*.wav;
+      assets\**\*.mp1;
+      assets\**\*.mp2;
+      assets\**\*.mp3;
+      assets\**\*.ogg;
+      assets\**\*.cue;
+      assets\**\*.aif;
+      assets\**\*.aiff
+    </EmbeddableMediaGlobs>
+  </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="0Harmony">
-      <HintPath>$(BepInExCoreDir)\0Harmony.dll</HintPath>
-    </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(GameManagedDir)\Assembly-CSharp.dll</HintPath>
-    </Reference>
-    
-    <Reference Include="BepInEx">
-      <HintPath>$(BepInExCoreDir)\BepInEx.dll</HintPath>
-    </Reference>
-    <Reference Include="CUCoreLib">
-      <HintPath>$(BepInExPluginsDir)\CUCoreLib.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.Timeline">
-      <HintPath>$(GameManagedDir)\Unity.Timeline.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>$(GameManagedDir)\UnityEngine.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AudioModule">
-      <HintPath>$(GameManagedDir)\UnityEngine.AudioModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.ImageConversionModule">
-      <HintPath>$(GameManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.InputLegacyModule">
-      <HintPath>$(GameManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-      <HintPath>$(GameManagedDir)\UnityEngine.UI.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.Rendering.Universal">
-      <HintPath>$(GameManagedDir)\Unity.RenderPipelines.Universal.Runtime.dll</HintPath>
-    </Reference>
+    <None Remove="$(EmbeddableMediaGlobs)" />
+    <Content Remove="$(EmbeddableMediaGlobs)" />
+    <EmbeddedResource Include="$(EmbeddableMediaGlobs)" />
   </ItemGroup>
+
+  <!-- Files copied to BepInEx plugins -->
+  <PropertyGroup>
+    <RequiredFilesToCopy>
+      $(AssemblyName).dll;
+      $(AssemblyName).pdb
+    </RequiredFilesToCopy>
+
+    <RequiredFoldersToCopy></RequiredFoldersToCopy>
+  </PropertyGroup>
+
+  <Target Name="CopyOutputDllsToPluginsFolder"
+          AfterTargets="AfterBuild"
+          Condition="'$(RequiredFilesToCopy)' != ''">
+
+    <MakeDir Directories="$(BepInExDir)\plugins\$(AssemblyName)" />
+
+    <CombinePath BasePath="$(OutDir)"
+                 Paths="$(RequiredFilesToCopy)">
+      <Output TaskParameter="CombinedPaths"
+              ItemName="RequiredFilesToCopy_Combined" />
+    </CombinePath>
+
+    <Copy SourceFiles="@(RequiredFilesToCopy_Combined)"
+          DestinationFolder="$(BepInExDir)\plugins\$(AssemblyName)" />
+  </Target>
+
+  <Target Name="CopyFoldersToPluginsFolder"
+          AfterTargets="AfterBuild"
+          Condition="'$(RequiredFoldersToCopy)' != ''">
+
+    <ItemGroup>
+      <RequiredFolders Include="$(RequiredFoldersToCopy.Split(';'))" />
+      <FilesToCopy Include="%(RequiredFolders.Identity)/**/*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(FilesToCopy)"
+          DestinationFiles="@(FilesToCopy->'$(BepInExDir)\plugins\$(AssemblyName)\%(Identity)')" />
+  </Target>
+
+  <!-- Validate game paths -->
+  <Target Name="ValidateTemplatePaths"
+          BeforeTargets="ResolveReferences">
+
+    <Error Condition="!Exists('$(GameAssembliesDir)\Assembly-CSharp.dll')"
+           Text="Could not find Assembly-CSharp.dll. Check GameAssembliesDir in vars.targets." />
+
+    <Error Condition="'$(CUCoreLibDllPath)' == '' or !Exists('$(CUCoreLibDllPath)')"
+           Text="Could not find CUCoreLib.dll. Check CUCoreLibDllPath in vars.targets." />
+
+  </Target>
 
 </Project>

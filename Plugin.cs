@@ -28,7 +28,7 @@ namespace ModNamespace
     {
         public const string ModGUID = "MrPi13.PisFoodOverhaul";
         public const string ModName = "Pi's Food Overhaul";
-        public const string ModVersion = "07.07.26";
+        public const string ModVersion = "29.11.26";
 
         public static new ManualLogSource Logger;
         private readonly Harmony _harmony = new(ModGUID);

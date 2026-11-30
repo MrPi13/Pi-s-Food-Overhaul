@@ -52,7 +52,7 @@ namespace ModNamespace
                     Sound.Play("eatFlesh", body.transform.position);
                 },
 
-            }, AssetLoader.LoadEmbeddedSprite("Sprites.Geo_Jam.png"));
+            }, AssetLoader.LoadEmbeddedSprite("Sprites.Geo Jam.png"));
 
             ItemRegistry.Register("stonefruitjam", new ItemInfo
             {
@@ -77,7 +77,7 @@ namespace ModNamespace
                     Sound.Play("eatCrunch", body.transform.position);
                 },
 
-            }, AssetLoader.LoadEmbeddedSprite("Sprites.Stonefruit_Jam.png"));
+            }, AssetLoader.LoadEmbeddedSprite("Sprites.Stonefruit Jam.png"));
 
             ItemRegistry.Register("cactusjam", new ItemInfo
             {
@@ -103,7 +103,7 @@ namespace ModNamespace
                     Sound.Play("drink", body.transform.position);
                 },
 
-            }, AssetLoader.LoadEmbeddedSprite("Sprites.Cactus_Jam.png"));
+            }, AssetLoader.LoadEmbeddedSprite("Sprites.Cactus Jam.png"));
 
             ItemRegistry.Register("poppingjam", new ItemInfo
             {
@@ -130,7 +130,7 @@ namespace ModNamespace
                     Sound.Play("eatFlesh", body.transform.position);
                 },
 
-            }, AssetLoader.LoadEmbeddedSprite("Sprites.Popping_Jam.png"));
+            }, AssetLoader.LoadEmbeddedSprite("Sprites.Popping Jam.png"));
 
             ItemRegistry.Register("bananamash", new ItemInfo
             {
@@ -156,7 +156,7 @@ namespace ModNamespace
                     Sound.Play("eatFlesh", body.transform.position);
                 },
 
-            }, AssetLoader.LoadEmbeddedSprite("Sprites.Banana_Mash.png"));
+            }, AssetLoader.LoadEmbeddedSprite("Sprites.Banana Mash.png"));
 
             ItemRegistry.Register("numbingjam", new ItemInfo
             {
@@ -189,7 +189,7 @@ namespace ModNamespace
                     item.condition -= 0.25f;   
                 }
 
-            }, AssetLoader.LoadEmbeddedSprite("Sprites.Numbing_Jam.png"));
+            }, AssetLoader.LoadEmbeddedSprite("Sprites.Numbing Jam.png"));
 
             ItemRegistry.Register("suspiciousjam", new ItemInfo
             {
@@ -229,7 +229,7 @@ namespace ModNamespace
                     Sound.Play("eatFlesh", body.transform.position);
                 },
 
-            }, AssetLoader.LoadEmbeddedSprite("Sprites.Suspicious_Jam.png"));
+            }, AssetLoader.LoadEmbeddedSprite("Sprites.Suspicious Jam.png"));
         }
     }
 }

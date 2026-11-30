@@ -25,16 +25,16 @@ namespace ModNamespace
 {
     public class SweetsScript
     {
-        public static Sprite rawSugarSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Raw_Sugar.png");
-        public static Sprite refinedSugarSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Refined_Sugar.png");
+        public static Sprite rawSugarSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Raw Sugar.png");
+        public static Sprite refinedSugarSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Refined Sugar.png");
         public static Sprite donutSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Donut.png");
-        public static Sprite bananaSplitSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Banana_Split.png");
+        public static Sprite bananaSplitSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Banana Split.png");
         public static Sprite tanghuluSprite = AssetLoader.LoadEmbeddedSprite("Sprites.tanghulu.png");
         //===========================================================================================
         public static Sprite BittentanghuluSprite = AssetLoader.LoadEmbeddedSprite("Sprites.tanghuluBite1.png");
         public static Sprite BittentanghuluSprite2 = AssetLoader.LoadEmbeddedSprite("Sprites.tanghuluBite2.png");
-        public static Sprite BittenbananaSplitSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Banana_SplitBite1.png");
-        public static Sprite BittenbananaSplitSprite2 = AssetLoader.LoadEmbeddedSprite("Sprites.Banana_SplitBite2.png");
+        public static Sprite BittenbananaSplitSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Banana SplitBite1.png");
+        public static Sprite BittenbananaSplitSprite2 = AssetLoader.LoadEmbeddedSprite("Sprites.Banana SplitBite2.png");
         public static Sprite BittendonutSprite = AssetLoader.LoadEmbeddedSprite("Sprites.DonutBite.png");
 
         public void AddSweets()
@@ -125,7 +125,7 @@ namespace ModNamespace
                         item.GetComponent<SpriteRenderer>().sprite = BittentanghuluSprite2;
                         AuxiliaryScript.SetBiteIcon(item, BittentanghuluSprite2);
                     } else{
-                        body.PickUpItem(Utils.Create("stick", CUCoreUtils.TryGetBody().transform.position, 45f).GetComponent<Item>(),1,false);
+                        body.PickUpItem(Utils.Create("stick", PlayerCamera.main.body.transform.position, 45f).GetComponent<Item>(),1,false);
                     }
                 },
             }, tanghuluSprite);

@@ -38,7 +38,7 @@ namespace ModNamespace
                     rec = new Recognition(6),
                     wearable = true,
                     desiredWearLimb = "UpTorso",
-                    WornSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Ingredient_Pouch.png"),
+                    WornSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Ingredient Pouch.png"),
                     WornSpriteOffset = new Vector2(-0.1f,-0.5f),
                     wearableVisualOffset = 1,
                     wearSlotId = "shoulder",
@@ -50,7 +50,7 @@ namespace ModNamespace
                         TagRestriction = new string[] { "ingredient" }
                     },
                 },
-                AssetLoader.LoadEmbeddedSprite("Sprites.Ingredient_Pouch.png"));
+                AssetLoader.LoadEmbeddedSprite("Sprites.Ingredient Pouch.png"));
 
                 ItemRegistry.Register("jamjar", new CustomItemInfo  
                 {
@@ -73,7 +73,7 @@ namespace ModNamespace
                     },
                     SpawnFrequency = 1
                 },
-                AssetLoader.LoadEmbeddedSprite("Sprites.Jam_Jar.png"));
+                AssetLoader.LoadEmbeddedSprite("Sprites.Jam Jar.png"));
 
                 ItemRegistry.Register("spoon", new CustomItemInfo  
                 {
@@ -121,7 +121,7 @@ namespace ModNamespace
                     },
                     SpawnFrequency = 1
                 },
-                AssetLoader.LoadEmbeddedSprite("Sprites.Yogurt_Cup.png"));
+                AssetLoader.LoadEmbeddedSprite("Sprites.Yogurt Cup.png"));
 
                 ItemRegistry.Register("yogurtbottle", new CustomItemInfo  
                 {
@@ -145,7 +145,7 @@ namespace ModNamespace
                     },
                     SpawnFrequency = 1
                 },
-                AssetLoader.LoadEmbeddedSprite("Sprites.Yogurt_Bottle.png"));
+                AssetLoader.LoadEmbeddedSprite("Sprites.Yogurt Bottle.png"));
 
                 ItemRegistry.Register("icecreamtub", new CustomItemInfo  
                 {
@@ -169,7 +169,7 @@ namespace ModNamespace
                     },
                     SpawnFrequency = 1
                 },
-                AssetLoader.LoadEmbeddedSprite("Sprites.Ice_Cream_Tub.png"));
+                AssetLoader.LoadEmbeddedSprite("Sprites.Ice Cream Tub.png"));
 
                 ItemRegistry.Register("oliveoilbottle", new CustomItemInfo  
                 {
@@ -193,26 +193,64 @@ namespace ModNamespace
                     },
                     SpawnFrequency = 1
                 },
-                AssetLoader.LoadEmbeddedSprite("Sprites.Olive_Oil_Bottle.png"));
+                AssetLoader.LoadEmbeddedSprite("Sprites.Olive Oil Bottle.png"));
 
-                /*ItemRegistry.Register("mortarandpestle", new CustomItemInfo  
+                ItemRegistry.Register("immersionheater", new CustomItemInfo
                 {
-                    fullName = "Mortar And Pestle",
-                    description = " A simple stick inside a wooden bowl, used for crushing food products into smaller food ",
+                    fullName = "Immersion Heater",
+                    description = "A small hand-held heating element, powered by a small battery. Pretty efficient, and could be used for cooking!",
                     destroyAtZeroCondition = false,
-                    category = "custom",
+                    category = "utility",
                     weight = 0.2f,
-                    value = 5,
-                    tags = "cangetwet",
-                    rec = new Recognition(4),
+                    value = 4,
+                    tags = "cangetwet,container",
+                    rec = new Recognition(9),
+                    decayMinutes = 0f,
                     wearable = false,
-                    SpawnFrequency = 1,
-                    qualities = new List<CraftingQuality>
+                    Battery = new BatteryProperties
                     {
-                        CUCoreUtils.CreateCraftingQuality("crushing", 100f)
+                        StartCharge = 1f,
+                        Preset = BatteryItem.BatteryPreset.Small
+                    },
+                    qualities = new List<CraftingQuality> { CUCoreUtils.CreateCraftingQuality("heatsource", 20f, null) },
+                    SpawnFrequency = 1
+                }.AddSpawnComponent<ContainersScript.ImmersionHeaterScript>(), AssetLoader.LoadEmbeddedSprite("Sprites.Immersion Heater.png", 8f, null));
+        }
+        public sealed class ImmersionHeaterScript : MonoBehaviour
+        {
+            private void Awake()
+            {
+                this.item = base.GetComponent<Item>();
+            }
+            private void Update()
+            {
+                bool flag = this.item == null || this.item.battery == null;
+                if (!flag)
+                {
+                    bool flag2 = this.item.battery.GetCharge() <= 0f;
+                    if (flag2)
+                    {
+                        CraftingQuality craftingQuality = this.item.Stats.qualities.FirstOrDefault<CraftingQuality>((CraftingQuality q) => q.id == "heatsource");
+                        bool flag3 = craftingQuality != null;
+                        if (flag3)
+                        {
+                            craftingQuality.amount = 0f;
+                        }
                     }
-                },
-                AssetLoader.LoadEmbeddedSprite("Sprites.MortarPestle.png"));*/
+                    else
+                    {
+                        CraftingQuality craftingQuality2 = this.item.Stats.qualities.FirstOrDefault<CraftingQuality>((CraftingQuality q) => q.id == "heatsource");
+                        bool flag4 = craftingQuality2 != null;
+                        if (flag4)
+                        {
+                            craftingQuality2.amount = 20f;
+                        }
+                    }
+                }
+            }
+
+            private Item item;
         }
     }
+    
 }

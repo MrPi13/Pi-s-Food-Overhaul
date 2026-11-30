@@ -27,22 +27,23 @@ namespace ModNamespace
     public class PastriesScript
     {
         public static Sprite toastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast.png");
-        public static Sprite geoJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Geo_Jam.png");
-        public static Sprite numbingJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Numbing_Jam.png");
-        public static Sprite stonefruitJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Stonefruit_Jam.png");
-        public static Sprite cactusJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Cactus_Jam.png");
-        public static Sprite bananaMashToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Banana_Mash.png");
-        public static Sprite poppingJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Popping_Jam.png");
-        public static Sprite suspiciousJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Suspicious_Jam.png");
+        public static Sprite geoJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDGeoJam.png");
+        public static Sprite numbingJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDNumbingJam.png");
+        public static Sprite stonefruitJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDStonefruitJam.png");
+        public static Sprite cactusJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDCactusJam.png");
+        public static Sprite bananaMashToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDBananaMash.png");
+        public static Sprite poppingJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDPoppingJam.png");
+        public static Sprite suspiciousJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDSuspiciousJam.png");
+        public static Sprite doughSprite = AssetLoader.LoadEmbeddedSprite("Sprites.dough.png");
         //===========================================================================================
         public static Sprite BittentoastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastBite.png");
-        public static Sprite BittengeoJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Geo_JamBite.png");
-        public static Sprite BittennumbingJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Numbing_JamBite.png");
-        public static Sprite BittenstonefruitJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Stonefruit_JamBite.png");
-        public static Sprite BittencactusJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Cactus_JamBite.png");
-        public static Sprite BittenbananaMashToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Banana_MashBite.png");
-        public static Sprite BittenpoppingJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Popping_JamBite.png");
-        public static Sprite BittensuspiciousJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Toast_Suspicious_JamBite.png");
+        public static Sprite BittengeoJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDGeoJamBite.png");
+        public static Sprite BittennumbingJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDNumbingJamBite.png");
+        public static Sprite BittenstonefruitJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDStonefruitJamBite.png");
+        public static Sprite BittencactusJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDCactusJamBite.png");
+        public static Sprite BittenbananaMashToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDBananaMashBite.png");
+        public static Sprite BittenpoppingJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDPoppingJamBite.png");
+        public static Sprite BittensuspiciousJamToastSprite = AssetLoader.LoadEmbeddedSprite("Sprites.ToastANDSuspiciousJamBite.png");
 
         public void AddPastries()
         {
@@ -285,6 +286,30 @@ namespace ModNamespace
                     AuxiliaryScript.SetBiteIcon(item, BittensuspiciousJamToastSprite);
                 },
             }, suspiciousJamToastSprite);
+
+            ItemRegistry.Register("dough", new ItemInfo
+            {
+                fullName = "Dough",
+                description = "A simple dough made with flour and water. It tastes awful on its own, and sticks to your teeth like hell. You could use it to create pastries.",
+                category = "food",
+                
+                usable = true,
+                usableOnLimb = false,
+                decayMinutes = 60f,
+                destroyAtZeroCondition = true,
+                weight = 0.5f,
+                scaleWeightWithCondition = true,
+                value = 3,
+                tags = "cangetwet",
+                rec = new Recognition(4),
+                useAction = (body, item) =>
+                {
+                    body.Eat(6f, 0.2f, 0);
+                    body.Drink(-3f);
+                    item.condition -= 0.5f;
+                    Sound.Play("eatFlesh", body.transform.position);
+                },
+            }, doughSprite);
         }
     }
 }

@@ -26,15 +26,15 @@ namespace ModNamespace
     public class MeatsScript
     {
         public static Sprite sausageSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Sausage.png");
-        public static Sprite bloodSausageSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Blood_Sausage.png");
+        public static Sprite bloodSausageSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Blood Sausage.png");
         public static Sprite kebabSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Kebab.png");
-        public static Sprite beefJerkySprite = AssetLoader.LoadEmbeddedSprite("Sprites.Beef_Jerky.png");
+        public static Sprite beefJerkySprite = AssetLoader.LoadEmbeddedSprite("Sprites.Beef Jerky.png");
         //===========================================================================================
         public static Sprite BittensausageSprite = AssetLoader.LoadEmbeddedSprite("Sprites.SausageBite.png");
-        public static Sprite BittenbloodSausageSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Blood_SausageBite.png");
+        public static Sprite BittenbloodSausageSprite = AssetLoader.LoadEmbeddedSprite("Sprites.Blood SausageBite.png");
         public static Sprite BittenkebabSprite = AssetLoader.LoadEmbeddedSprite("Sprites.KebabBite1.png");
         public static Sprite BittenkebabSprite2 = AssetLoader.LoadEmbeddedSprite("Sprites.KebabBite2.png");
-        public static Sprite BittenbeefJerkySprite = AssetLoader.LoadEmbeddedSprite("Sprites.Beef_JerkyBite.png");
+        public static Sprite BittenbeefJerkySprite = AssetLoader.LoadEmbeddedSprite("Sprites.Beef JerkyBite.png");
 
         public void AddMeats()
         {
@@ -122,7 +122,7 @@ namespace ModNamespace
                         item.GetComponent<SpriteRenderer>().sprite = BittenkebabSprite2;
                         AuxiliaryScript.SetBiteIcon(item, BittenkebabSprite2);
                     } else{
-                        body.PickUpItem(Utils.Create("stick", CUCoreUtils.TryGetBody().transform.position, 45f).GetComponent<Item>(),1,false);
+                        body.PickUpItem(Utils.Create("stick", PlayerCamera.main.body.transform.position, 45f).GetComponent<Item>(),1,false);
                     }
                 },
 
