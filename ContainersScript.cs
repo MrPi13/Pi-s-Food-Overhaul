@@ -104,8 +104,9 @@ namespace ModNamespace
                     fullName = "Yogurt Cup",
                     description = "A small cup containing yogurt. Eating from it is a little messy.",
                     destroyAtZeroCondition = false,
+                    scaleWeightWithCondition = true,
                     category = "food",
-                    weight = 0.1f,
+                    weight = 0.3f,
                     value = 2,
                     tags = "cangetwet,container",
                     rec = new Recognition(6),
@@ -128,8 +129,9 @@ namespace ModNamespace
                     fullName = "Yogurt Bottle",
                     description = "A big plastic bottle with a cutesy pink hue. Contains unflavoured yogurt.",
                     destroyAtZeroCondition = false,
+                    scaleWeightWithCondition = true,
                     category = "food",
-                    weight = 0.2f,
+                    weight = 1.8f,
                     value = 4,
                     tags = "cangetwet,container",
                     rec = new Recognition(6),
@@ -152,8 +154,9 @@ namespace ModNamespace
                     fullName = "Ice-cream Tub",
                     description = "A family-sized tub with a faded label, containing a huge portion of Ice-cream. Better be careful with brainfreeze!",
                     destroyAtZeroCondition = false,
+                    scaleWeightWithCondition = true,
                     category = "food",
-                    weight = 0.15f,
+                    weight = 2.0f,
                     value = 4,
                     tags = "cangetwet,container",
                     rec = new Recognition(6),
@@ -176,8 +179,9 @@ namespace ModNamespace
                     fullName = "Olive Oil Bottle",
                     description = "A tall bottle filled with extra virgin olive oil. You find the shape of the glass kinda funny.",
                     destroyAtZeroCondition = false,
+                    scaleWeightWithCondition = true,
                     category = "food",
-                    weight = 0.15f,
+                    weight = 1.3f,
                     value = 4,
                     tags = "cangetwet,container",
                     rec = new Recognition(6),
@@ -194,6 +198,81 @@ namespace ModNamespace
                     SpawnFrequency = 1
                 },
                 AssetLoader.LoadEmbeddedSprite("Sprites.Olive Oil Bottle.png"));
+
+                ItemRegistry.Register("orangejuicecarton", new CustomItemInfo  
+                {
+                    fullName = "Orange Juice Carton",
+                    description = "A carton that can hold 0.8L of liquid. It smells disgusting to you.",
+                    destroyAtZeroCondition = false,
+                    scaleWeightWithCondition = true,
+                    category = "food",
+                    weight = 1.65f,
+                    value = 4,
+                    tags = "cangetwet,container",
+                    rec = new Recognition(6),
+                    wearable = false,
+                    capacity = 800f,
+                    defaultContents = new List<LiquidStack>
+                    {
+                        new LiquidStack("orangejuice", 800f) 
+                    },
+                    useAction = (body, item) =>
+                    {
+                        item.GetComponent<WaterContainerItem>().Drink(body);
+                    },
+                    SpawnFrequency = 1
+                },
+                AssetLoader.LoadEmbeddedSprite("Sprites.Orange Juice Carton.png"));
+
+                ItemRegistry.Register("sportsdrinkbottle", new CustomItemInfo  
+                {
+                    fullName = "Sports Drink Bottle",
+                    description = "A dark plastic bottle that can hold 0.5L of liquid. Full of electrolytes!",
+                    destroyAtZeroCondition = false,
+                    scaleWeightWithCondition = true,
+                    category = "food",
+                    weight = 1f,
+                    value = 4,
+                    tags = "cangetwet,container",
+                    rec = new Recognition(6),
+                    wearable = false,
+                    capacity = 500f,
+                    defaultContents = new List<LiquidStack>
+                    {
+                        new LiquidStack("sportsdrink", 500f) 
+                    },
+                    useAction = (body, item) =>
+                    {
+                        item.GetComponent<WaterContainerItem>().Drink(body);
+                    },
+                    SpawnFrequency = 1
+                },
+                AssetLoader.LoadEmbeddedSprite("Sprites.Sports Drink Bottle.png"));
+
+                ItemRegistry.Register("hotsaucebottle", new CustomItemInfo  
+                {
+                    fullName = "Hot Sauce Bottle",
+                    description = "A red bottle capable of storing 0.3L of liquid. Really spicy, just opening the lid makes your eyes water.",
+                    destroyAtZeroCondition = false,
+                    scaleWeightWithCondition = true,
+                    category = "food",
+                    weight = 0.8f,
+                    value = 4,
+                    tags = "cangetwet,container",
+                    rec = new Recognition(6),
+                    wearable = false,
+                    capacity = 300f,
+                    defaultContents = new List<LiquidStack>
+                    {
+                        new LiquidStack("hotsauce", 300f) 
+                    },
+                    useAction = (body, item) =>
+                    {
+                        item.GetComponent<WaterContainerItem>().Drink(body);
+                    },
+                    SpawnFrequency = 1
+                },
+                AssetLoader.LoadEmbeddedSprite("Sprites.Hot Sauce Bottle.png"));
 
                 ItemRegistry.Register("immersionheater", new CustomItemInfo
                 {

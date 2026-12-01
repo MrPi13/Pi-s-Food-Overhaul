@@ -203,7 +203,7 @@ namespace ModNamespace
                 items = new List<RecipeItem>
                 {
                     new RecipeItem(0.9f) { specific = true, specificId = "bread" },
-                    new RecipeItem(1f) { quality = new CraftingQuality("cutting", 1f), destroyItem = false },
+                    new RecipeItem(0f) { quality = new CraftingQuality("cutting", 1f), destroyItem = false },
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
             });
@@ -351,7 +351,7 @@ namespace ModNamespace
                 {
                     new RecipeItem(150f) { quality = new CraftingQuality("water", 150f), isLiquid = true  },
                     new RecipeItem(0.9f) { specific = true, specificId = "ryeflour" },
-                    new RecipeItem(1f) { quality = new CraftingQuality("hammering", 1f), destroyItem = false },
+                    new RecipeItem(0f) { quality = new CraftingQuality("hammering", 1f), destroyItem = false },
                 }
             });
 
@@ -373,7 +373,7 @@ namespace ModNamespace
                 {
                     new RecipeItem(0.9f) { specific = true, specificId = "canvas" },
                     new RecipeItem(0.9f) { quality = new CraftingQuality("meat", 1f), destroyItem = true },
-                    new RecipeItem(1f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
+                    new RecipeItem(0f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
             });
@@ -394,7 +394,7 @@ namespace ModNamespace
                     new RecipeItem(0.9f) { quality = new CraftingQuality("meat", 1f), destroyItem = true },
                     new RecipeItem(0.9f) { quality = new CraftingQuality("meat", 1f), destroyItem = true },
                     new RecipeItem(0.9f) { quality = new CraftingQuality("meat", 1f), destroyItem = true },
-                    new RecipeItem(1f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
+                    new RecipeItem(0f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
             });
@@ -416,7 +416,7 @@ namespace ModNamespace
                     new RecipeItem(0.9f) { specific = true, specificId = "internalorgans" },
                     new RecipeItem(0.9f) { quality = new CraftingQuality("meat", 1f), destroyItem = true },
                     new RecipeItem(0.9f) { quality = new CraftingQuality("fat", 25f), isLiquid = true },
-                    new RecipeItem(1f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
+                    new RecipeItem(0f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
             });
@@ -438,7 +438,7 @@ namespace ModNamespace
                     new RecipeItem(0.9f) { specific = true, specificId = "internalorgans" },
                     new RecipeItem(0.9f) { quality = new CraftingQuality("meat", 1f), destroyItem = true },
                     new RecipeItem(25f) { quality = new CraftingQuality("blood", 25f), isLiquid = true },
-                    new RecipeItem(1f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
+                    new RecipeItem(0f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
             });
@@ -514,7 +514,7 @@ namespace ModNamespace
                 },
                 items = new List<RecipeItem>
                 {
-                    new RecipeItem(0.9f) { specific = true, specificId = "chocolate" },
+                    new RecipeItem(0.9f) { specific = true, specificId = "chocolatebar" },
                     new RecipeItem(100f) { quality = new CraftingQuality("water", 100f), isLiquid = true },
                     new RecipeItem(0f) { quality = new CraftingQuality("sugar", 2f), destroyItem = false},
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
@@ -640,7 +640,7 @@ namespace ModNamespace
                     new RecipeItem(0.9f) { specific = true, specificId = "woodpanel" },
                     new RecipeItem(1f) { specific = true, specificId = "flexiglass" },
                     new RecipeItem(50f) { specific = true, specificId = "biochem", isLiquid = true },
-                    new RecipeItem(1f) { quality = new CraftingQuality("cutting", 1f), destroyItem = false },
+                    new RecipeItem(0f) { quality = new CraftingQuality("cutting", 1f), destroyItem = false },
                 }
             });
             //=====================================
@@ -658,8 +658,8 @@ namespace ModNamespace
                 items = new List<RecipeItem>
                 {
                     new RecipeItem(0.9f) { specific = true, specificId = "scrappanel" },
-                    new RecipeItem(1f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
-                    new RecipeItem(1f) { quality = new CraftingQuality("hammering", 1f), destroyItem = false },
+                    new RecipeItem(0f) { quality = new CraftingQuality("cutting", 5f), destroyItem = false },
+                    new RecipeItem(0f) { quality = new CraftingQuality("hammering", 1f), destroyItem = false },
                 }
             });
 

@@ -62,6 +62,7 @@ namespace ModNamespace
         void Start()
         {
             StartCoroutine(Helper.AddTagsWhenReady());
+            var target = AccessTools.Method(typeof(PlayerCamera), nameof(PlayerCamera.RefreshRecipeList));
         }
 
         void OnDestroy()

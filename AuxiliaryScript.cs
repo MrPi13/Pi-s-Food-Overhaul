@@ -51,6 +51,7 @@ namespace ModNamespace
             var craftingQualities = new Dictionary<string, CraftingQuality>
             {
                 { "candybar", new CraftingQuality("sweet", 3f) },
+                { "sap", new CraftingQuality("sweet", 1f) },
                 { "hardcandy", new CraftingQuality("sweet", 4f) },
                 { "cereal", new CraftingQuality("sweet", 5f) },
                 { "chocolatebar", new CraftingQuality("sweet", 3f) },
