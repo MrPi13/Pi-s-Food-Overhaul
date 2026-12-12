@@ -63,7 +63,6 @@ namespace ModNamespace
                     tags = "cangetwet,container",
                     rec = new Recognition(6),
                     wearable = false,
-                    capacity = 15f,
                     Container = new ContainerProperties
                     {
                         Capacity = 4f,
@@ -273,6 +272,57 @@ namespace ModNamespace
                     SpawnFrequency = 1
                 },
                 AssetLoader.LoadEmbeddedSprite("Sprites.Hot Sauce Bottle.png"));
+
+                ItemRegistry.Register("cookbook", new CustomItemInfo
+                {
+                    fullName = "Cooking book",
+                    description = "A colorful book with pictures and detailed hand-written instructions on how to make food. With this, you could learn to make decent food very easily!",
+                    destroyAtZeroCondition = true,
+                    scaleWeightWithCondition = false,
+                    category = "food",
+                    weight = 0.8f,
+                    value = 4,
+                    tags = "cangetwet",
+                    rec = new Recognition(6),
+                    wearable = false,
+                    useAction = (body, item) =>
+                    {
+                        // Use the stored roll if there is a valid one, otherwise roll from the cookbook pool now
+                        BlueprintScript bp = item.GetComponent<BlueprintScript>();
+                        int idx = bp != null ? bp.recipeIndex : -1;
+
+                        if (idx < 0 || idx >= Recipes.recipes.Count
+                            || !BlueprintPoolPatch.IsCookbookRecipe(Recipes.recipes[idx]))
+                        {
+                            idx = BlueprintPoolPatch.RandomIndex(BlueprintPoolPatch.IsCookbookRecipe);
+                            if (idx < 0)
+                            {
+                                UnityEngine.Debug.LogWarning("[Cookbook] No cookbook recipes found, nothing to learn.");
+                                return;
+                            }
+                        }
+
+                        item.condition = 0f;
+                        body.skills.AddExp(2, 25f);
+
+                        Recipe recipe = Recipes.recipes[idx];
+                        recipe.INT = 0;
+
+                        string text = Locale.GetOther("learnedrecipe");
+                        text = text.Replace("r1", Locale.GetItem(recipe.simpleName));
+                        PlayerCamera.main.DoAlert(text, false);
+
+                        PlayerCamera.main.selectedRecipe = idx;
+                        if (!PlayerCamera.main.craftingPanel.activeSelf)
+                            PlayerCamera.main.OpenCraftScreen();
+                        else
+                            PlayerCamera.main.RefreshRecipeList();
+
+                        Sound.Play("combine", item.transform.position, false, true, null, 1f, 1f, false, false);
+                    },
+                    SpawnFrequency = 1
+                },
+                AssetLoader.LoadEmbeddedSprite("Sprites.Cook Book.png"));
 
                 ItemRegistry.Register("immersionheater", new CustomItemInfo
                 {

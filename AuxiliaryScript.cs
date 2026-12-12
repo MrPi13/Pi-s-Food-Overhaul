@@ -56,6 +56,10 @@ namespace ModNamespace
                 { "cereal", new CraftingQuality("sweet", 5f) },
                 { "chocolatebar", new CraftingQuality("sweet", 3f) },
                 { "cookies", new CraftingQuality("sweet", 2f) },
+                { "helluce", new CraftingQuality("spicy", 1f) },
+                { "spicevineleaf", new CraftingQuality("spicy", 3f) },
+                { "chocolatesauce", new CraftingQuality("syrup", 5f) },
+                { "sap", new CraftingQuality("syrup", 1f) },
             };
 
             foreach (var entry in craftingQualities)

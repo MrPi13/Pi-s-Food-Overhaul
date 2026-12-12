@@ -442,6 +442,7 @@ namespace ModNamespace
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
             });
+            
             //===============================
             //----- CARDÁPIO DE BEBIDAS -----
             //===============================
@@ -520,6 +521,27 @@ namespace ModNamespace
                     new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false}
                 }
             });
+
+            RecipeRegistry.Register(new Recipe
+            {
+                INT = 10,
+                category = Recipes.RecipeCategory.Food,
+                result = new RecipeResult
+                {
+                    id = "hotsauce",
+                    amount = 1,
+                    isLiquid = true,
+                    resultCondition = 150f
+                },
+                items = new List<RecipeItem>
+                {
+                    new RecipeItem(100f) { quality = new CraftingQuality("water", 100f), isLiquid = true },
+                    new RecipeItem(0f) { quality = new CraftingQuality("heatsource", 1f), destroyItem = false},
+                    new RecipeItem(0f) { quality = new CraftingQuality("spicy", 1f), destroyItem = false},
+                    new RecipeItem(0f) { quality = new CraftingQuality("crushing", 1f), destroyItem = false},
+                }
+            });
+
             //=============================
             //----- CARDÁPIO DE DOCES -----
             //=============================

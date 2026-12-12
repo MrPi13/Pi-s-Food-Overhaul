@@ -175,9 +175,8 @@ namespace ModNamespace
                 {
                     body.Eat(9f, 0.2f, 2);
                     body.Drink(+2f);
-                    body.happiness += -2f;
-                    body.talker.EatMediocre();
-                    body.GetComponent<Painkillers>().opiateAmount += 8f;
+                    body.happiness += 2f;
+                    body.talker.EatGood();
                     item.condition -= 0.5f;
                     body.radiationSickness += UnityEngine.Random.Range(-20,10);
                     Sound.Play("eatCrunch", body.transform.position);
